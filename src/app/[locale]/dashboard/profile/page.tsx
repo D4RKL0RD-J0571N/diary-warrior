@@ -4,7 +4,7 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
 import { useAppStore } from '@/context/AppStoreContext';
-import { User, Download, FileText, CheckCircle2, Globe, Shield, LogOut } from 'lucide-react';
+import { User, Download, FileText, CheckCircle2, LogOut } from 'lucide-react';
 
 export default function StudentProfilePage() {
   const t = useTranslations('profile');

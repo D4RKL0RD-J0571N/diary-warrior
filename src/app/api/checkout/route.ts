@@ -15,13 +15,13 @@ export async function POST(req: Request) {
           price_data: {
             currency: 'usd',
             product_data: {
-              name: locale === 'es' ? 'La Mente del Guerrero — Diario de 21 Días & Mentoría' : "The Warrior's Mind — 21-Day Journal & Coaching",
+              name: locale === 'es' ? 'La Mente del Guerrero — Diario de 21 Días' : "The Warrior's Mind — 21-Day Journal",
               description: locale === 'es' 
-                ? 'Acceso de por vida a la plataforma de reprogramación cognitiva de 21 días.'
-                : 'Lifetime access to the 21-day cognitive reprogramming platform.',
+                ? 'Diario interactivo de 21 días, Método PAUSA, ejercicios prácticos y notas de mentoría. Acceso de por vida.'
+                : '21-day interactive journal, PAUSE Method, practical drills, and mentor notes. Lifetime access.',
               images: ['https://images.unsplash.com/photo-1519834785169-98be25ec3f84?auto=format&fit=crop&w=1200&q=80'],
             },
-            unit_amount: 4700, // $47.00 USD
+            unit_amount: 1500, // $15.00 USD
           },
           quantity: 1,
         },
@@ -36,8 +36,9 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ url: session.url });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Error creating checkout session:', err);
-    return NextResponse.json({ error: err.message || 'Internal Server Error' }, { status: 500 });
+    const message = err instanceof Error ? err.message : 'Internal Server Error';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

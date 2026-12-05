@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { useAppStore } from '@/context/AppStoreContext';
-import { Search, Eye, CheckCircle2, Shield, ArrowLeft } from 'lucide-react';
+import { Search, Eye, CheckCircle2, ArrowLeft } from 'lucide-react';
 
 export default function StudentDirectoryPage() {
   const t = useTranslations('admin');

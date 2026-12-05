@@ -1,18 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { useAppStore } from '@/context/AppStoreContext';
 import { getCurriculumDay } from '@/data/curriculumData';
-import { Locale } from '@/types/database';
+import { createClient } from '@/utils/supabase/client';
+import { JournalEntryRecord } from '@/types/database';
 import {
   ArrowLeft,
   User,
   Send,
   Lock,
-  BookOpen,
   CheckCircle2,
   Clock,
   MessageSquare
@@ -22,29 +22,74 @@ export default function StudentInspectionPage() {
   const params = useParams();
   const studentId = params.id as string;
   const t = useTranslations('admin');
-  const locale = useLocale() as Locale;
 
   const {
     allStudents,
-    journalEntries,
     mentorFeedback,
     addMentorFeedback,
     addPrivateNote
   } = useAppStore();
 
-  const student = allStudents.find(s => s.id === studentId) || allStudents[0];
+  const student = allStudents.find(s => s.id === studentId);
 
   const [selectedDay, setSelectedDay] = useState<number>(student ? student.progress.currentDay : 1);
+  const [studentEntriesMap, setStudentEntriesMap] = useState<Record<number, JournalEntryRecord>>({});
   const [feedbackInput, setFeedbackInput] = useState('');
   const [privateNoteInput, setPrivateNoteInput] = useState('');
   const [submittingFeedback, setSubmittingFeedback] = useState(false);
   const [submittingNote, setSubmittingNote] = useState(false);
 
-  const selectedDayData = getCurriculumDay(selectedDay, student?.preferredLanguage || 'es');
-  const studentEntry = journalEntries[selectedDay];
+  useEffect(() => {
+    if (!student?.id) return;
+    let active = true;
+    const fetchStudentEntries = async () => {
+      try {
+        const supabase = createClient();
+        const { data } = await supabase
+          .from('journal_entries')
+          .select('*')
+          .eq('user_id', student.id);
+        if (!active || !data) return;
+        const map: Record<number, JournalEntryRecord> = {};
+        data.forEach((row) => {
+          map[row.day_number] = {
+            id: row.id,
+            userId: row.user_id,
+            dayNumber: row.day_number,
+            languageUsed: row.language_used,
+            responses: (row.responses as Record<string, string>) || {},
+            isCompleted: Boolean(row.is_completed),
+            completedAt: row.completed_at || undefined,
+            updatedAt: row.updated_at,
+          };
+        });
+        setStudentEntriesMap(map);
+      } catch (err) {
+        console.warn('Error fetching student entries:', err);
+      }
+    };
+    void fetchStudentEntries();
+    return () => {
+      active = false;
+    };
+  }, [student?.id]);
+
+  if (!student) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-20 text-center">
+        <p className="text-sm text-[#A8B0AA] mb-4">{t('noAnswerYet')}</p>
+        <Link href="/admin/students" className="text-xs text-[#C7A86A] hover:underline">
+          {t('tabsStudents')}
+        </Link>
+      </div>
+    );
+  }
+
+  const selectedDayData = getCurriculumDay(selectedDay, student.preferredLanguage || 'es');
+  const studentEntry = studentEntriesMap[selectedDay];
 
   // Notes and feedback for this student
-  const studentNotes = mentorFeedback.filter(f => f.userId === student?.id);
+  const studentNotes = mentorFeedback.filter(f => f.userId === student.id);
 
   const handleSendFeedback = async () => {
     if (!feedbackInput.trim()) return;
@@ -163,7 +208,7 @@ export default function StudentInspectionPage() {
                       {idx + 1}. {qObj.q}
                     </p>
                     <p className="text-xs text-[#F4F1E8] leading-relaxed italic">
-                      "{ans}"
+                      &ldquo;{ans}&rdquo;
                     </p>
                   </div>
                 );
@@ -175,7 +220,7 @@ export default function StudentInspectionPage() {
                   {selectedDayData.exerciseTitle}
                 </p>
                 <p className="text-xs text-[#F4F1E8] leading-relaxed italic">
-                  "{studentEntry?.responses?.exercise || t('exerciseNoDoc')}"
+                  &ldquo;{studentEntry?.responses?.exercise || t('exerciseNoDoc')}&rdquo;
                 </p>
               </div>
 
@@ -185,7 +230,7 @@ export default function StudentInspectionPage() {
                   {t('commitmentNone')}:
                 </p>
                 <p className="text-xs text-[#F4F1E8] leading-relaxed italic">
-                  "{studentEntry?.responses?.commitment || t('commitmentNone')}"
+                  &ldquo;{studentEntry?.responses?.commitment || t('commitmentNone')}&rdquo;
                 </p>
                 {studentEntry?.responses?.sig_name && (
                   <p className="text-[10px] text-[#A8B0AA] mt-2">

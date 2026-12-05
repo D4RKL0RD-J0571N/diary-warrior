@@ -61,9 +61,10 @@ export default function LoginPage() {
           router.push('/dashboard');
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setErrorMsg(err.message || 'Error al iniciar sesión');
+      const message = err instanceof Error ? err.message : 'Error al iniciar sesión';
+      setErrorMsg(message);
     } finally {
       setLoading(false);
     }

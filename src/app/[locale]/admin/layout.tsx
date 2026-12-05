@@ -1,14 +1,12 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useAppStore } from '@/context/AppStoreContext';
-import { useRouter } from '@/i18n/routing';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { currentUser } = useAppStore();
-  const router = useRouter();
 
   const isAdmin = currentUser?.role === 'ADMIN';
 

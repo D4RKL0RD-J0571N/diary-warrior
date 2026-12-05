@@ -12,7 +12,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import esMessages from '../../../messages/es.json';
 import enMessages from '../../../messages/en.json';
 
-const messagesMap: Record<Locale, any> = {
+const messagesMap: Record<Locale, typeof esMessages> = {
   es: esMessages,
   en: enMessages,
 };
@@ -42,36 +42,34 @@ export async function generateMetadata({
     metadataBase: new URL(baseUrl),
     title: {
       default: isEs
-        ? "La Mente del Guerrero — Diario de 21 Días & Academia de Reprogramación Mental"
-        : "The Warrior's Mind — 21-Day Mental Reprogramming Journal & Coaching CRM",
+        ? "La Mente del Guerrero — Reprograma tu mente en 21 días ($15 USD)"
+        : "The Warrior's Mind — Reprogram Your Mind in 21 Days ($15 USD)",
       template: isEs ? "%s | La Mente del Guerrero" : "%s | The Warrior's Mind",
     },
     description: isEs
-      ? "21 días para destruir tu viejo piloto automático y construir arquitectura mental de alto rendimiento con el Método PAUSA. Día 1 de prueba gratis."
-      : "21 days to dismantle your old autopilot and forge high-performance cognitive architecture through the PAUSE methodology. Day 1 free trial.",
+      ? "¿Tu mente te está saboteando? Reprograma tu mente en 21 días. 15 minutos al día. Sin terapia, sin humo, sin excusas. Prueba el Día 1 gratis."
+      : "Is your mind sabotaging you? Reprogram your mind in 21 days. 15 minutes a day. No therapy, no fluff, no excuses. Try Day 1 free.",
     keywords: isEs
       ? [
-          "reprogramación mental",
           "la mente del guerrero",
+          "reprogramación mental",
           "método pausa",
           "diario de 21 días",
-          "arquitectura cognitiva",
-          "desarrollo personal",
+          "dejar de procrastinar",
+          "ansiedad",
           "disciplina mental",
-          "hábitos de alto rendimiento",
-          "mentoría cognitiva",
+          "desarrollo personal",
           "jafeth lopez",
         ]
       : [
-          "mental reprogramming",
           "the warrior's mind",
+          "mental reprogramming",
           "pause method",
           "21 day journal",
-          "cognitive architecture",
-          "personal development",
+          "stop procrastinating",
+          "anxiety drills",
           "mental discipline",
-          "high performance habits",
-          "coaching CRM",
+          "personal development",
           "jafeth lopez",
         ],
     authors: [{ name: "Jafeth López", url: baseUrl }],
@@ -85,10 +83,10 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: isEs ? "La Mente del Guerrero — Diario de 21 Días" : "The Warrior's Mind — 21-Day Journal",
+      title: isEs ? "¿Tu mente te está saboteando? — La Mente del Guerrero" : "Is your mind sabotaging you? — The Warrior's Mind",
       description: isEs
-        ? "Destruye quien fuiste. Construye quien serás. Diario interactivo de 21 días y mentoría activa."
-        : "Dismantle your old autopilot. Build who you will be. 21-day interactive journal and coaching platform.",
+        ? "Reprograma tu mente en 21 días. 15 minutos al día. Pago único $15 USD con garantía de 7 días."
+        : "Reprogram your mind in 21 days. 15 minutes a day. One-time $15 USD with a 7-day guarantee.",
       url: `${baseUrl}/${locale}`,
       siteName: "La Mente del Guerrero",
       locale: isEs ? 'es_ES' : 'en_US',
@@ -96,10 +94,10 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: isEs ? "La Mente del Guerrero — Diario de 21 Días" : "The Warrior's Mind — 21-Day Journal",
+      title: isEs ? "¿Tu mente te está saboteando? — La Mente del Guerrero" : "Is your mind sabotaging you? — The Warrior's Mind",
       description: isEs
-        ? "21 días para construir arquitectura mental de alto rendimiento con el Método PAUSA."
-        : "21 days to forge high-performance cognitive architecture with the PAUSE method.",
+        ? "Reprograma tu mente en 21 días. 15 minutos al día. Sin terapia, sin humo, sin excusas."
+        : "Reprogram your mind in 21 days. 15 minutes a day. No therapy, no fluff, no excuses.",
       creator: '@lamentedelguerrero',
     },
     robots: {

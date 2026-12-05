@@ -1,4 +1,5 @@
 import { headers } from 'next/headers';
+import Stripe from 'stripe';
 import { stripe } from '@/lib/stripe';
 import { getSupabaseAdmin } from '@/utils/supabase/server';
 
@@ -8,26 +9,27 @@ export async function POST(req: Request) {
   const signature = headersList.get('stripe-signature');
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
-  let event: any;
+  let event: Stripe.Event;
 
   if (webhookSecret && signature) {
     try {
       event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
-    } catch (err: any) {
-      console.error(`Webhook signature verification failed: ${err.message}`);
-      return new Response(`Webhook Error: ${err.message}`, { status: 400 });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      console.error(`Webhook signature verification failed: ${msg}`);
+      return new Response(`Webhook Error: ${msg}`, { status: 400 });
     }
   } else {
     // Development fallback if webhook secret is not set
     try {
-      event = JSON.parse(body);
-    } catch (e) {
+      event = JSON.parse(body) as Stripe.Event;
+    } catch {
       return new Response('Invalid payload', { status: 400 });
     }
   }
 
   if (event.type === 'checkout.session.completed') {
-    const session = event.data.object;
+    const session = event.data.object as Stripe.Checkout.Session;
     const customerEmail = session.customer_details?.email || session.customer_email;
     const customerName = session.customer_details?.name || session.metadata?.customerName;
     const amount = session.amount_total;

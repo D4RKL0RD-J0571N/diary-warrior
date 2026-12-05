@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link, useRouter } from '@/i18n/routing';
@@ -45,8 +45,13 @@ export default function DayReflectionPage() {
   const dayData = getCurriculumDay(dayId, locale);
   const existingEntry = journalEntries[dayId];
 
-  // Local state for answers
-  const [answers, setAnswers] = useState<Record<string, string>>({
+  // Local state for user edits layered cleanly over saved responses (avoids setState-in-effect)
+  const [draftEdits, setDraftEdits] = useState<Record<string, string>>({});
+
+  const defaultDate = new Date().toISOString().split('T')[0];
+  const defaultTime = new Date().toTimeString().split(' ')[0].slice(0, 5);
+
+  const answers: Record<string, string> = {
     q0: '',
     q1: '',
     q2: '',
@@ -54,28 +59,20 @@ export default function DayReflectionPage() {
     exercise: '',
     commitment: '',
     sig_name: currentUser?.name || '',
-    sig_date: new Date().toISOString().split('T')[0],
-    sig_time: new Date().toTimeString().split(' ')[0].slice(0, 5)
-  });
+    sig_date: defaultDate,
+    sig_time: defaultTime,
+    ...(existingEntry?.responses || {}),
+    ...draftEdits,
+  };
 
-  // Populate from existing entry
-  useEffect(() => {
-    if (existingEntry?.responses) {
-      setAnswers(prev => ({ ...prev, ...existingEntry.responses }));
-    }
-  }, [dayId, existingEntry]);
-
-  // Specific mentor notes for this day
+  // Specific mentor notes for this day (only public feedback)
   const dayFeedback = mentorFeedback.find(
-    f => (f.userId === currentUser?.id || f.userId === 'user-student-1') && f.dayNumber === dayId
+    f => f.userId === currentUser?.id && f.dayNumber === dayId && Boolean(f.mentorFeedback)
   );
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const handleFieldChange = (key: string, val: string) => {
-    setAnswers(prev => {
-      const next = { ...prev, [key]: val };
-      return next;
-    });
+    setDraftEdits(prev => ({ ...prev, [key]: val }));
     if (validationError) {
       setValidationError(null);
     }
@@ -143,6 +140,7 @@ export default function DayReflectionPage() {
   const isCompleted = progress.completedDays.includes(dayId) || existingEntry?.isCompleted;
   const isAdmin = currentUser?.role === 'ADMIN';
   const isPaid = Boolean(progress.isPaid) || isAdmin;
+  const isFreePreview = dayId === 1 && !isPaid;
 
   // Registration gating: Day 1 is 100% free for everyone. To advance beyond Day 1, user must have an account.
   if (dayId > 1 && !currentUser) {
@@ -203,7 +201,10 @@ export default function DayReflectionPage() {
           <div className="rounded-xl border border-emerald-950 bg-[#064E3B]/20 p-4 mb-6 text-left">
             <div className="flex justify-between items-center mb-2">
               <span className="text-sm font-semibold text-[#F4F1E8]">{t('paywallProductName')}</span>
-              <span className="font-serif text-lg font-bold text-[#C7A86A]">{t('paywallPrice')}</span>
+              <div className="flex items-baseline gap-2">
+                <span className="text-xs text-[#A8B0AA]/60 line-through">{t('paywallAnchorPrice')}</span>
+                <span className="font-serif text-lg font-bold text-[#C7A86A]">{t('paywallPrice')}</span>
+              </div>
             </div>
             <ul className="text-xs text-[#A8B0AA] space-y-1.5 list-disc list-inside">
               <li>{t('paywallFeature1')}</li>
@@ -216,7 +217,7 @@ export default function DayReflectionPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/checkout"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#0070BA] hover:bg-[#005ea6] text-white font-bold text-sm tracking-wide shadow-lg shadow-[#0070BA]/20 transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#C7A86A] hover:bg-[#d8b97c] text-[#0A0D0B] font-extrabold text-sm uppercase tracking-wide shadow-lg shadow-[#C7A86A]/20 transition-all"
             >
               <span>{t('paywallBtnPayPal')}</span>
               <ArrowRight className="w-4 h-4" />
@@ -290,11 +291,26 @@ export default function DayReflectionPage() {
         {/* Quote Card */}
         <div className="rounded-xl border-l-2 border-[#C7A86A] bg-[#0B1F1A]/50 p-5 mb-6">
           <p className="font-serif italic text-base text-[#F4F1E8] leading-relaxed mb-2">
-            "{dayData.quote}"
+            &ldquo;{dayData.quote}&rdquo;
           </p>
           <p className="text-xs text-[#A8B0AA] font-sans font-medium">— {dayData.quoteAuthor}</p>
         </div>
       </div>
+
+      {/* Free Preview Notice Banner */}
+      {isFreePreview && (
+        <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-4 mb-8 flex items-start gap-3">
+          <Sparkles className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <div>
+            <span className="text-[11px] uppercase font-bold tracking-wider text-emerald-300 block mb-1">
+              {t('freeTeaserBadge')}
+            </span>
+            <p className="text-xs sm:text-sm text-[#F4F1E8]/90 leading-relaxed">
+              {t('freeTeaserNotice')}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Mentor Feedback Banner (If Available) */}
       {dayFeedback?.mentorFeedback && (
@@ -305,7 +321,7 @@ export default function DayReflectionPage() {
               {t('mentorNoteBanner')}
             </h4>
             <p className="text-xs sm:text-sm text-[#F4F1E8] italic leading-relaxed">
-              "{dayFeedback.mentorFeedback}"
+              &ldquo;{dayFeedback.mentorFeedback}&rdquo;
             </p>
           </div>
         </div>
@@ -332,7 +348,7 @@ export default function DayReflectionPage() {
         </div>
 
         <div className="space-y-6">
-          {dayData.questions.map((qObj, index) => {
+          {(isFreePreview ? dayData.questions.slice(0, 1) : dayData.questions).map((qObj, index) => {
             const key = `q${index}`;
             return (
               <div key={index} className="rounded-xl border border-emerald-950/80 bg-[#0B1F1A]/30 p-5">
@@ -385,107 +401,134 @@ export default function DayReflectionPage() {
         </div>
       </section>
 
-      {/* 4. Commitment & Signature */}
-      <section className="mb-12">
-        <div className="flex items-center gap-2 mb-4">
-          <PenTool className="w-4 h-4 text-[#C7A86A]" />
-          <h2 className="font-serif text-xl font-bold text-[#F4F1E8]">{t('commitmentTitle')}</h2>
-        </div>
-
-        <div className="rounded-xl border border-[#C7A86A]/30 bg-[#064E3B]/20 p-6 space-y-5">
-          <p className="font-serif italic text-sm text-[#F4F1E8] leading-relaxed">
-            "{dayData.commitment}"
+      {isFreePreview ? (
+        <section className="rounded-2xl border border-[#C7A86A]/50 bg-gradient-to-br from-[#0B1F1A] via-[#064E3B]/30 to-[#0A0D0B] p-8 sm:p-10 text-center shadow-2xl">
+          <div className="w-12 h-12 mx-auto rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mb-4 text-amber-400">
+            <Lock className="w-6 h-6" />
+          </div>
+          <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#F4F1E8] mb-3">
+            {t('freeTeaserBlockerTitle')}
+          </h3>
+          <p className="text-sm text-[#A8B0AA] max-w-xl mx-auto leading-relaxed mb-6">
+            {t('freeTeaserBlockerDesc')}
           </p>
-
-          <div>
-            <label className="block text-xs font-semibold text-[#A8B0AA] mb-1">
-              {t('commitmentAction')}
-            </label>
-            <input
-              type="text"
-              value={answers.commitment || ''}
-              onChange={(e) => handleFieldChange('commitment', e.target.value)}
-              placeholder={t('placeholderAction')}
-              className="w-full rounded-lg border border-emerald-950 bg-[#0A0D0B] p-3 text-sm text-[#F4F1E8] focus:border-[#C7A86A] focus:outline-none"
-            />
+          <div className="flex items-baseline justify-center gap-3 mb-6">
+            <span className="text-base text-[#A8B0AA]/60 line-through">{t('paywallAnchorPrice')}</span>
+            <span className="font-serif text-3xl font-bold text-[#C7A86A]">{t('paywallPrice')}</span>
           </div>
+          <Link
+            href="/checkout"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#C7A86A] text-[#0A0D0B] font-extrabold text-sm uppercase tracking-wider hover:bg-[#d8b97c] shadow-lg transition-all"
+          >
+            <span>{t('freeTeaserBlockerCta')}</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </section>
+      ) : (
+        <>
+          {/* 4. Commitment & Signature */}
+          <section className="mb-12">
+            <div className="flex items-center gap-2 mb-4">
+              <PenTool className="w-4 h-4 text-[#C7A86A]" />
+              <h2 className="font-serif text-xl font-bold text-[#F4F1E8]">{t('commitmentTitle')}</h2>
+            </div>
 
-          {/* Signature row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-emerald-950/80">
-            <div>
-              <span className="text-[10px] uppercase font-bold text-[#A8B0AA] block mb-1">{t('sigName')}</span>
-              <input
-                type="text"
-                value={answers.sig_name || ''}
-                onChange={(e) => handleFieldChange('sig_name', e.target.value)}
-                className="w-full rounded border border-emerald-950 bg-[#0A0D0B] px-2.5 py-1.5 text-xs text-[#F4F1E8]"
-              />
-            </div>
-            <div>
-              <span className="text-[10px] uppercase font-bold text-[#A8B0AA] block mb-1">{t('sigDate')}</span>
-              <input
-                type="date"
-                value={answers.sig_date || ''}
-                onChange={(e) => handleFieldChange('sig_date', e.target.value)}
-                className="w-full rounded border border-emerald-950 bg-[#0A0D0B] px-2.5 py-1.5 text-xs text-[#F4F1E8]"
-              />
-            </div>
-            <div>
-              <span className="text-[10px] uppercase font-bold text-[#A8B0AA] block mb-1">{t('sigTime')}</span>
-              <input
-                type="time"
-                value={answers.sig_time || ''}
-                onChange={(e) => handleFieldChange('sig_time', e.target.value)}
-                className="w-full rounded border border-emerald-950 bg-[#0A0D0B] px-2.5 py-1.5 text-xs text-[#F4F1E8]"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+            <div className="rounded-xl border border-[#C7A86A]/30 bg-[#064E3B]/20 p-6 space-y-5">
+              <p className="font-serif italic text-sm text-[#F4F1E8] leading-relaxed">
+                &ldquo;{dayData.commitment}&rdquo;
+              </p>
 
-      {/* Mandatory Validation Warning Notice (If fields are missing) */}
-      {validationError && (
-        <div className="rounded-xl border border-amber-500/50 bg-amber-950/30 p-4 mb-6 flex items-start gap-3">
-          <Shield className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-          <div className="text-xs">
-            <h4 className="font-semibold text-amber-300 mb-1">{t('validationMissingTitle')}</h4>
-            <p className="text-[#A8B0AA] mb-2">{validationError}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {missingFields.map((field, i) => (
-                <span key={i} className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-medium">
-                  • {field}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+              <div>
+                <label className="block text-xs font-semibold text-[#A8B0AA] mb-1">
+                  {t('commitmentAction')}
+                </label>
+                <input
+                  type="text"
+                  value={answers.commitment || ''}
+                  onChange={(e) => handleFieldChange('commitment', e.target.value)}
+                  placeholder={t('placeholderAction')}
+                  className="w-full rounded-lg border border-emerald-950 bg-[#0A0D0B] p-3 text-sm text-[#F4F1E8] focus:border-[#C7A86A] focus:outline-none"
+                />
+              </div>
 
-      {/* Completion & Navigation Action Bottom Bar */}
-      <div className="pt-6 border-t border-emerald-950/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="text-xs text-[#A8B0AA] text-center sm:text-left">
-          <span className="text-[#C7A86A] font-semibold">{t('nextDayPreview')} </span>
-          <span>{dayData.nextDay}</span>
-          {!isFormValid && (
-            <p className="text-[11px] text-amber-400/90 mt-1">
-              {t('validationMissingCount', { count: missingFields.length })}
-            </p>
+              {/* Signature row */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-emerald-950/80">
+                <div>
+                  <span className="text-[10px] uppercase font-bold text-[#A8B0AA] block mb-1">{t('sigName')}</span>
+                  <input
+                    type="text"
+                    value={answers.sig_name || ''}
+                    onChange={(e) => handleFieldChange('sig_name', e.target.value)}
+                    className="w-full rounded border border-emerald-950 bg-[#0A0D0B] px-2.5 py-1.5 text-xs text-[#F4F1E8]"
+                  />
+                </div>
+                <div>
+                  <span className="text-[10px] uppercase font-bold text-[#A8B0AA] block mb-1">{t('sigDate')}</span>
+                  <input
+                    type="date"
+                    value={answers.sig_date || ''}
+                    onChange={(e) => handleFieldChange('sig_date', e.target.value)}
+                    className="w-full rounded border border-emerald-950 bg-[#0A0D0B] px-2.5 py-1.5 text-xs text-[#F4F1E8]"
+                  />
+                </div>
+                <div>
+                  <span className="text-[10px] uppercase font-bold text-[#A8B0AA] block mb-1">{t('sigTime')}</span>
+                  <input
+                    type="time"
+                    value={answers.sig_time || ''}
+                    onChange={(e) => handleFieldChange('sig_time', e.target.value)}
+                    className="w-full rounded border border-emerald-950 bg-[#0A0D0B] px-2.5 py-1.5 text-xs text-[#F4F1E8]"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Mandatory Validation Warning Notice (If fields are missing) */}
+          {validationError && (
+            <div className="rounded-xl border border-amber-500/50 bg-amber-950/30 p-4 mb-6 flex items-start gap-3">
+              <Shield className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+              <div className="text-xs">
+                <h4 className="font-semibold text-amber-300 mb-1">{t('validationMissingTitle')}</h4>
+                <p className="text-[#A8B0AA] mb-2">{validationError}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {missingFields.map((field, i) => (
+                    <span key={i} className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-medium">
+                      • {field}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           )}
-        </div>
 
-        <button
-          type="button"
-          onClick={handleCompleteDay}
-          className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg font-bold text-xs uppercase tracking-wider shadow-lg transition-all ${
-            isFormValid
-              ? 'bg-[#C7A86A] text-[#0A0D0B] hover:bg-[#d8b97c] cursor-pointer'
-              : 'bg-[#0B1F1A] text-[#A8B0AA] border border-amber-500/40 hover:border-amber-400 cursor-pointer'
-          }`}
-        >
-          <CheckCircle2 className={`w-4 h-4 ${isFormValid ? 'text-[#0A0D0B]' : 'text-amber-400'}`} />
-          <span>{t('completeDay')}</span>
-        </button>
-      </div>
+          {/* Completion & Navigation Action Bottom Bar */}
+          <div className="pt-6 border-t border-emerald-950/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-xs text-[#A8B0AA] text-center sm:text-left">
+              <span className="text-[#C7A86A] font-semibold">{t('nextDayPreview')} </span>
+              <span>{dayData.nextDay}</span>
+              {!isFormValid && (
+                <p className="text-[11px] text-amber-400/90 mt-1">
+                  {t('validationMissingCount', { count: missingFields.length })}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleCompleteDay}
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg font-bold text-xs uppercase tracking-wider shadow-lg transition-all ${
+                isFormValid
+                  ? 'bg-[#C7A86A] text-[#0A0D0B] hover:bg-[#d8b97c] cursor-pointer'
+                  : 'bg-[#0B1F1A] text-[#A8B0AA] border border-amber-500/40 hover:border-amber-400 cursor-pointer'
+              }`}
+            >
+              <CheckCircle2 className={`w-4 h-4 ${isFormValid ? 'text-[#0A0D0B]' : 'text-amber-400'}`} />
+              <span>{t('completeDay')}</span>
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

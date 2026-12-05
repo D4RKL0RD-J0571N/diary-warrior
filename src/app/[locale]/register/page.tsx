@@ -87,9 +87,10 @@ export default function RegisterPage() {
 
         router.push('/dashboard');
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setErrorMsg(err.message || 'Error al registrar usuario');
+      const message = err instanceof Error ? err.message : 'Error al registrar usuario';
+      setErrorMsg(message);
     } finally {
       setLoading(false);
     }

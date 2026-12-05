@@ -1,26 +1,31 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { useAppStore } from '@/context/AppStoreContext';
-import { Users, DollarSign, Award, AlertTriangle, ArrowRight, Shield, Clock } from 'lucide-react';
+import { Users, DollarSign, Award, AlertTriangle, ArrowRight, Shield } from 'lucide-react';
 
 export default function AdminDashboardPage() {
   const t = useTranslations('admin');
   const { allStudents } = useAppStore();
+  const [nowMs] = useState(() => Date.now());
 
   const totalStudents = allStudents.length;
   const completedStudents = allStudents.filter(s => s.progress.isCompleted).length;
-  const completionRate = Math.round((completedStudents / totalStudents) * 100);
+  const completionRate = totalStudents > 0 ? Math.round((completedStudents / totalStudents) * 100) : 0;
 
   // Inactive students (stuck or inactive > 3 days)
   const stuckStudents = allStudents.filter(s => {
-    const daysSinceActive = (Date.now() - new Date(s.progress.lastActiveAt).getTime()) / (1000 * 3600 * 24);
+    const daysSinceActive = (nowMs - new Date(s.progress.lastActiveAt).getTime()) / (1000 * 3600 * 24);
     return daysSinceActive >= 3 && !s.progress.isCompleted;
   });
 
-  const totalRevenue = allStudents.reduce((acc, s) => acc + (s.order?.amount || 4700), 0) / 100;
+  const totalRevenue = allStudents.reduce((acc, s) => {
+    if (s.order?.amount) return acc + s.order.amount;
+    if (s.progress.isPaid) return acc + 1500; // $15 USD default when granted manually
+    return acc;
+  }, 0) / 100;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">

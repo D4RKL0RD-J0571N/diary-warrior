@@ -86,7 +86,7 @@ export default async function OpengraphImage() {
             marginBottom: '18px',
           }}
         >
-          Método Científico PAUSA · 21 Días
+          Método PAUSA · Entrenamiento de 21 Días
         </div>
 
         {/* Title */}
@@ -102,7 +102,7 @@ export default async function OpengraphImage() {
             color: '#F4F1E8',
           }}
         >
-          LA MENTE DEL GUERRERO
+          ¿TU MENTE TE ESTÁ SABOTEANDO?
         </div>
 
         {/* Subtitle */}
@@ -116,7 +116,7 @@ export default async function OpengraphImage() {
             marginBottom: '32px',
           }}
         >
-          Destruye quien fuiste. Construye quien serás. Reprogramación cognitiva de alto rendimiento y mentoría activa.
+          Reprograma tu mente en 21 días. 15 minutos al día. Sin terapia, sin humo, sin excusas.
         </div>
 
         {/* Pill */}
@@ -134,7 +134,7 @@ export default async function OpengraphImage() {
             letterSpacing: '1px',
           }}
         >
-          Día 1 Gratis · lamentedelguerreromt.com
+          Día 1 Gratis · Diario Completo $15 USD · lamentedelguerreromt.com
         </div>
       </div>
     ),

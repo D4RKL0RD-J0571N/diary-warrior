@@ -2,8 +2,7 @@
 
 import React from 'react';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
-import { Shield, Sparkles, Award } from 'lucide-react';
+import { Shield } from 'lucide-react';
 
 export function Footer() {
   const t = useTranslations('common');

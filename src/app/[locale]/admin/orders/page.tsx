@@ -4,13 +4,16 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { useAppStore } from '@/context/AppStoreContext';
-import { ArrowLeft, DollarSign, CheckCircle2, Shield, RefreshCw } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, RefreshCw } from 'lucide-react';
+import { OrderRecord } from '@/types/database';
 
 export default function AdminOrdersPage() {
   const t = useTranslations('admin');
   const { allStudents } = useAppStore();
 
-  const orders = allStudents.map(s => s.order).filter(Boolean);
+  const orders = allStudents
+    .map(s => s.order)
+    .filter((o): o is OrderRecord => Boolean(o));
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
@@ -44,7 +47,14 @@ export default function AdminOrdersPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-emerald-950/60 text-[#F4F1E8]">
-              {orders.map(order => (
+              {orders.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="py-10 px-4 text-center text-[#A8B0AA]">
+                    {t('noAnswerYet')}
+                  </td>
+                </tr>
+              ) : (
+                orders.map(order => (
                 <tr key={order.id} className="hover:bg-[#064E3B]/20 transition-colors">
                   <td className="py-4 px-4 font-mono text-[11px] text-[#A8B0AA]">
                     {order.id}
@@ -82,7 +92,8 @@ export default function AdminOrdersPage() {
                     </button>
                   </td>
                 </tr>
-              ))}
+              ))
+              )}
             </tbody>
           </table>
         </div>

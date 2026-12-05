@@ -19,8 +19,10 @@ export default function StudentDashboardPage() {
   const percentage = Math.round((completedCount / totalDays) * 100);
   const currentDayInfo = getCurriculumDay(progress.currentDay, locale);
 
-  // Student specific mentor feedback
-  const studentFeedback = mentorFeedback.filter(f => f.userId === currentUser?.id || f.userId === 'user-student-1');
+  // Student specific mentor feedback (only public feedback, never private notes)
+  const studentFeedback = mentorFeedback.filter(
+    f => f.userId === currentUser?.id && Boolean(f.mentorFeedback)
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
@@ -181,7 +183,7 @@ export default function StudentDashboardPage() {
                     </span>
                   </div>
                   <p className="text-xs text-[#F4F1E8] leading-relaxed italic">
-                    "{fb.mentorFeedback}"
+                    &ldquo;{fb.mentorFeedback}&rdquo;
                   </p>
                   <p className="text-[10px] text-[#A8B0AA] mt-2 font-medium">
                     — Jafeth López (Mentor)

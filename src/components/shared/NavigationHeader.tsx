@@ -31,13 +31,13 @@ export function NavigationHeader() {
         </Link>
 
         {/* Center / Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 text-sm">
+        <nav className="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm">
           <Link
             href="/dashboard"
             className="text-[#A8B0AA] hover:text-[#C7A86A] transition-colors flex items-center gap-1.5"
           >
             <BookOpen className="w-4 h-4" />
-            <span>{t('dashboard')}</span>
+            <span className="hidden sm:inline">{t('dashboard')}</span>
           </Link>
 
           {/* CRM / Backoffice link: Strictly visible ONLY if user is ADMIN */}
@@ -47,23 +47,23 @@ export function NavigationHeader() {
               className="text-[#C7A86A] hover:text-[#e4cf9d] transition-colors flex items-center gap-1.5 font-medium px-2 py-0.5 rounded bg-[#064E3B]/40 border border-[#C7A86A]/30"
             >
               <Shield className="w-3.5 h-3.5" />
-              <span>{t('admin')}</span>
+              <span className="hidden sm:inline">{t('admin')}</span>
             </Link>
           )}
         </nav>
 
         {/* Right side controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher />
 
           {currentUser ? (
             <div className="flex items-center gap-2">
               <Link
                 href="/dashboard/profile"
-                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#064E3B]/60 hover:bg-[#064E3B] text-[#F4F1E8] border border-emerald-700/40 text-xs font-medium transition-all shadow-sm"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md bg-[#064E3B]/60 hover:bg-[#064E3B] text-[#F4F1E8] border border-emerald-700/40 text-xs font-medium transition-all shadow-sm"
               >
                 <User className="w-3.5 h-3.5 text-[#C7A86A]" />
-                <span>{currentUser.name ? currentUser.name.split(' ')[0] : 'Guerrero'}</span>
+                <span className="hidden sm:inline">{currentUser.name ? currentUser.name.split(' ')[0] : 'Guerrero'}</span>
               </Link>
             </div>
           ) : (

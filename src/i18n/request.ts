@@ -3,7 +3,7 @@ import { locales, defaultLocale, Locale } from '@/types/database';
 import esMessages from '../../messages/es.json';
 import enMessages from '../../messages/en.json';
 
-const messageMap: Record<Locale, any> = {
+const messageMap: Record<Locale, typeof esMessages> = {
   es: esMessages,
   en: enMessages,
 };
