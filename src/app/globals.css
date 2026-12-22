@@ -32,12 +32,12 @@
   --color-surface-gray-dim: var(--gray-dim);
   --color-border: var(--border);
   --color-border-brand: var(--border-green);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-inter);
   --font-display: var(--font-serif);
 }
 
 body {
   background-color: var(--bg);
   color: var(--white);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
 }

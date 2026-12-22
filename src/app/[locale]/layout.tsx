@@ -24,7 +24,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const inter = Inter({
-  variable: "--font-sans",
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 

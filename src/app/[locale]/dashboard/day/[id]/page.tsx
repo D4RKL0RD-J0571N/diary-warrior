@@ -123,7 +123,7 @@ export default function DayReflectionPage() {
       particleCount: 80,
       spread: 70,
       origin: { y: 0.6 },
-      colors: ['#C7A86A', '#064E3B', '#10B981', '#F4F1E8']
+      colors: ['#C9CED3', '#064E3B', '#10B981', '#F4F1E8']
     });
 
     if (dayId < 21) {
@@ -147,10 +147,10 @@ export default function DayReflectionPage() {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center">
         <div className="rounded-2xl border border-emerald-950/80 bg-[#0B1F1A]/90 p-8 sm:p-10 shadow-2xl backdrop-blur-md">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#064E3B]/40 border border-[#C7A86A]/40 flex items-center justify-center mb-6 text-[#C7A86A]">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#064E3B]/40 border border-[#C9CED3]/40 flex items-center justify-center mb-6 text-[#C9CED3]">
             <Lock className="w-7 h-7" />
           </div>
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#C7A86A]">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#C9CED3]">
             {t('registerRequiredBadge')}
           </span>
           <h2 className="font-serif text-3xl font-bold text-[#F4F1E8] mt-2 mb-3">
@@ -163,7 +163,7 @@ export default function DayReflectionPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/register"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#C7A86A] hover:bg-[#d8b97c] text-[#0A0D0B] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#C7A86A]/10 transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#C9CED3] hover:bg-[#FFFFFF] text-[#0A0D0B] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#C9CED3]/10 transition-all"
             >
               <span>{t('registerRequiredBtn')}</span>
               <ArrowRight className="w-4 h-4" />
@@ -188,7 +188,7 @@ export default function DayReflectionPage() {
           <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mb-6 text-amber-400">
             <Lock className="w-7 h-7" />
           </div>
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#C7A86A]">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#C9CED3]">
             {t('paywallBadge')}
           </span>
           <h2 className="font-serif text-3xl font-bold text-[#F4F1E8] mt-2 mb-3">
@@ -202,8 +202,7 @@ export default function DayReflectionPage() {
             <div className="flex justify-between items-center mb-2">
               <span className="text-sm font-semibold text-[#F4F1E8]">{t('paywallProductName')}</span>
               <div className="flex items-baseline gap-2">
-                <span className="text-xs text-[#A8B0AA]/60 line-through">{t('paywallAnchorPrice')}</span>
-                <span className="font-serif text-lg font-bold text-[#C7A86A]">{t('paywallPrice')}</span>
+                <span className="font-serif text-lg font-bold text-[#E5E7EB]">{t('paywallPrice')}</span>
               </div>
             </div>
             <ul className="text-xs text-[#A8B0AA] space-y-1.5 list-disc list-inside">
@@ -217,7 +216,7 @@ export default function DayReflectionPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/checkout"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#C7A86A] hover:bg-[#d8b97c] text-[#0A0D0B] font-extrabold text-sm uppercase tracking-wide shadow-lg shadow-[#C7A86A]/20 transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#C9CED3] hover:bg-[#FFFFFF] text-[#0A0D0B] font-extrabold text-sm uppercase tracking-wide shadow-lg shadow-[#C9CED3]/20 transition-all"
             >
               <span>{t('paywallBtnPayPal')}</span>
               <ArrowRight className="w-4 h-4" />
@@ -240,7 +239,7 @@ export default function DayReflectionPage() {
       <div className="flex items-center justify-between mb-8 pb-4 border-b border-emerald-950/60">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A8B0AA] hover:text-[#C7A86A] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-[#A8B0AA] hover:text-[#C9CED3] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{t('backToTimeline')}</span>
@@ -248,7 +247,7 @@ export default function DayReflectionPage() {
 
         <div className="flex items-center gap-3">
           {isSaving ? (
-            <span className="text-xs text-[#C7A86A] flex items-center gap-1">
+            <span className="text-xs text-[#C9CED3] flex items-center gap-1">
               <Clock className="w-3.5 h-3.5 animate-spin" />
               <span>{tCommon('saving')}</span>
             </span>
@@ -264,7 +263,7 @@ export default function DayReflectionPage() {
             onClick={handleManualSave}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#0B1F1A] hover:bg-[#064E3B]/70 text-[#F4F1E8] border border-emerald-900/60 text-xs font-medium transition-all"
           >
-            <Save className="w-3.5 h-3.5 text-[#C7A86A]" />
+            <Save className="w-3.5 h-3.5 text-[#C9CED3]" />
             <span>{t('saveDraft')}</span>
           </button>
         </div>
@@ -273,7 +272,7 @@ export default function DayReflectionPage() {
       {/* Header Title & Quote */}
       <div className="mb-10">
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#C7A86A]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#C9CED3]">
             Día {dayId} · {dayData.stageName}
           </span>
           {isCompleted && (
@@ -289,7 +288,7 @@ export default function DayReflectionPage() {
         </h1>
 
         {/* Quote Card */}
-        <div className="rounded-xl border-l-2 border-[#C7A86A] bg-[#0B1F1A]/50 p-5 mb-6">
+        <div className="rounded-xl border-l-2 border-[#C9CED3] bg-[#0B1F1A]/50 p-5 mb-6">
           <p className="font-serif italic text-base text-[#F4F1E8] leading-relaxed mb-2">
             &ldquo;{dayData.quote}&rdquo;
           </p>
@@ -314,10 +313,10 @@ export default function DayReflectionPage() {
 
       {/* Mentor Feedback Banner (If Available) */}
       {dayFeedback?.mentorFeedback && (
-        <div className="rounded-xl border border-[#C7A86A]/40 bg-[#064E3B]/20 p-5 mb-10 flex items-start gap-3">
-          <MessageSquare className="w-5 h-5 text-[#C7A86A] shrink-0 mt-0.5" />
+        <div className="rounded-xl border border-[#C9CED3]/40 bg-[#064E3B]/20 p-5 mb-10 flex items-start gap-3">
+          <MessageSquare className="w-5 h-5 text-[#C9CED3] shrink-0 mt-0.5" />
           <div>
-            <h4 className="text-xs uppercase font-bold tracking-wider text-[#C7A86A] mb-1">
+            <h4 className="text-xs uppercase font-bold tracking-wider text-[#C9CED3] mb-1">
               {t('mentorNoteBanner')}
             </h4>
             <p className="text-xs sm:text-sm text-[#F4F1E8] italic leading-relaxed">
@@ -330,7 +329,7 @@ export default function DayReflectionPage() {
       {/* 1. Guided Reading Section */}
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-4">
-          <BookOpen className="w-4 h-4 text-[#C7A86A]" />
+          <BookOpen className="w-4 h-4 text-[#C9CED3]" />
           <h2 className="font-serif text-xl font-bold text-[#F4F1E8]">{t('deepReflection')}</h2>
         </div>
         <div className="rounded-xl border border-emerald-950/80 bg-[#0B1F1A]/40 p-6 text-sm text-[#A8B0AA] leading-relaxed space-y-4">
@@ -343,7 +342,7 @@ export default function DayReflectionPage() {
       {/* 2. Self-Inquiry Prompts */}
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-4">
-          <HelpCircle className="w-4 h-4 text-[#C7A86A]" />
+          <HelpCircle className="w-4 h-4 text-[#C9CED3]" />
           <h2 className="font-serif text-xl font-bold text-[#F4F1E8]">{t('inquiryPrompts')}</h2>
         </div>
 
@@ -361,7 +360,7 @@ export default function DayReflectionPage() {
                   value={answers[key] || ''}
                   onChange={(e) => handleFieldChange(key, e.target.value)}
                   placeholder={t('placeholderAnswer')}
-                  className="w-full rounded-lg border border-emerald-950 bg-[#0A0D0B] p-3 text-sm text-[#F4F1E8] focus:border-[#C7A86A] focus:outline-none transition-colors"
+                  className="w-full rounded-lg border border-emerald-950 bg-[#0A0D0B] p-3 text-sm text-[#F4F1E8] focus:border-[#C9CED3] focus:outline-none transition-colors"
                 />
               </div>
             );
@@ -372,22 +371,22 @@ export default function DayReflectionPage() {
       {/* 3. Reprogramming Practical Drill */}
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-4">
-          <Sparkles className="w-4 h-4 text-[#C7A86A]" />
+          <Sparkles className="w-4 h-4 text-[#C9CED3]" />
           <h2 className="font-serif text-xl font-bold text-[#F4F1E8]">{t('exerciseTitle')}</h2>
         </div>
 
         <div className="rounded-xl border border-emerald-950/80 bg-[#0B1F1A]/50 p-6 space-y-4">
-          <h3 className="font-serif text-lg font-bold text-[#C7A86A]">{dayData.exerciseTitle}</h3>
+          <h3 className="font-serif text-lg font-bold text-[#C9CED3]">{dayData.exerciseTitle}</h3>
           <p className="text-xs text-[#A8B0AA]">{t('exerciseInstruction')}</p>
 
-          <ol className="space-y-2 text-xs sm:text-sm text-[#F4F1E8]/90 pl-4 list-decimal marker:text-[#C7A86A]">
+          <ol className="space-y-2 text-xs sm:text-sm text-[#F4F1E8]/90 pl-4 list-decimal marker:text-[#C9CED3]">
             {dayData.exerciseSteps.map((step, idx) => (
               <li key={idx} className="leading-relaxed">{step}</li>
             ))}
           </ol>
 
           <div className="pt-2">
-            <label className="block text-xs font-semibold text-[#C7A86A] mb-1">
+            <label className="block text-xs font-semibold text-[#C9CED3] mb-1">
               {dayData.exerciseLabel}
             </label>
             <textarea
@@ -395,14 +394,14 @@ export default function DayReflectionPage() {
               value={answers.exercise || ''}
               onChange={(e) => handleFieldChange('exercise', e.target.value)}
               placeholder={t('exerciseDocPlaceholder')}
-              className="w-full rounded-lg border border-emerald-950 bg-[#0A0D0B] p-3 text-sm text-[#F4F1E8] focus:border-[#C7A86A] focus:outline-none transition-colors"
+              className="w-full rounded-lg border border-emerald-950 bg-[#0A0D0B] p-3 text-sm text-[#F4F1E8] focus:border-[#C9CED3] focus:outline-none transition-colors"
             />
           </div>
         </div>
       </section>
 
       {isFreePreview ? (
-        <section className="rounded-2xl border border-[#C7A86A]/50 bg-gradient-to-br from-[#0B1F1A] via-[#064E3B]/30 to-[#0A0D0B] p-8 sm:p-10 text-center shadow-2xl">
+        <section className="rounded-2xl border border-[#C9CED3]/50 bg-gradient-to-br from-[#0B1F1A] via-[#064E3B]/30 to-[#0A0D0B] p-8 sm:p-10 text-center shadow-2xl">
           <div className="w-12 h-12 mx-auto rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mb-4 text-amber-400">
             <Lock className="w-6 h-6" />
           </div>
@@ -413,12 +412,11 @@ export default function DayReflectionPage() {
             {t('freeTeaserBlockerDesc')}
           </p>
           <div className="flex items-baseline justify-center gap-3 mb-6">
-            <span className="text-base text-[#A8B0AA]/60 line-through">{t('paywallAnchorPrice')}</span>
-            <span className="font-serif text-3xl font-bold text-[#C7A86A]">{t('paywallPrice')}</span>
+            <span className="font-serif text-3xl font-bold text-[#E5E7EB]">{t('paywallPrice')}</span>
           </div>
           <Link
             href="/checkout"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#C7A86A] text-[#0A0D0B] font-extrabold text-sm uppercase tracking-wider hover:bg-[#d8b97c] shadow-lg transition-all"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#C9CED3] text-[#0A0D0B] font-extrabold text-sm uppercase tracking-wider hover:bg-[#FFFFFF] shadow-lg transition-all"
           >
             <span>{t('freeTeaserBlockerCta')}</span>
             <ArrowRight className="w-4 h-4" />
@@ -429,11 +427,11 @@ export default function DayReflectionPage() {
           {/* 4. Commitment & Signature */}
           <section className="mb-12">
             <div className="flex items-center gap-2 mb-4">
-              <PenTool className="w-4 h-4 text-[#C7A86A]" />
+              <PenTool className="w-4 h-4 text-[#C9CED3]" />
               <h2 className="font-serif text-xl font-bold text-[#F4F1E8]">{t('commitmentTitle')}</h2>
             </div>
 
-            <div className="rounded-xl border border-[#C7A86A]/30 bg-[#064E3B]/20 p-6 space-y-5">
+            <div className="rounded-xl border border-[#C9CED3]/30 bg-[#064E3B]/20 p-6 space-y-5">
               <p className="font-serif italic text-sm text-[#F4F1E8] leading-relaxed">
                 &ldquo;{dayData.commitment}&rdquo;
               </p>
@@ -447,7 +445,7 @@ export default function DayReflectionPage() {
                   value={answers.commitment || ''}
                   onChange={(e) => handleFieldChange('commitment', e.target.value)}
                   placeholder={t('placeholderAction')}
-                  className="w-full rounded-lg border border-emerald-950 bg-[#0A0D0B] p-3 text-sm text-[#F4F1E8] focus:border-[#C7A86A] focus:outline-none"
+                  className="w-full rounded-lg border border-emerald-950 bg-[#0A0D0B] p-3 text-sm text-[#F4F1E8] focus:border-[#C9CED3] focus:outline-none"
                 />
               </div>
 
@@ -505,7 +503,7 @@ export default function DayReflectionPage() {
           {/* Completion & Navigation Action Bottom Bar */}
           <div className="pt-6 border-t border-emerald-950/80 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-xs text-[#A8B0AA] text-center sm:text-left">
-              <span className="text-[#C7A86A] font-semibold">{t('nextDayPreview')} </span>
+              <span className="text-[#C9CED3] font-semibold">{t('nextDayPreview')} </span>
               <span>{dayData.nextDay}</span>
               {!isFormValid && (
                 <p className="text-[11px] text-amber-400/90 mt-1">
@@ -519,7 +517,7 @@ export default function DayReflectionPage() {
               onClick={handleCompleteDay}
               className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg font-bold text-xs uppercase tracking-wider shadow-lg transition-all ${
                 isFormValid
-                  ? 'bg-[#C7A86A] text-[#0A0D0B] hover:bg-[#d8b97c] cursor-pointer'
+                  ? 'bg-[#C9CED3] text-[#0A0D0B] hover:bg-[#FFFFFF] cursor-pointer'
                   : 'bg-[#0B1F1A] text-[#A8B0AA] border border-amber-500/40 hover:border-amber-400 cursor-pointer'
               }`}
             >
