@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lamentedelguerreromt.com';
+  const rawBaseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lamentedelguerreromt.com';
+  const baseUrl = rawBaseUrl.trim().replace(/\/+$/, '');
   const now = new Date();
 
   const publicRoutes = [

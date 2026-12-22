@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0A0A0A;
-  --bg-2: #111111;
-  --bg-3: #161616;
-  --bg-4: #1C1C1C;
-  --green: #1D9E75;
-  --green-dim: #145c44;
-  --green-glow: rgba(29, 158, 117, 0.12);
-  --white: #F5F5F0;
-  --gray: #8A8A85;
-  --gray-dim: #4A4A46;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-green: rgba(29, 158, 117, 0.35);
+  --bg: #0A0D0B;
+  --bg-2: #0B1F1A;
+  --bg-3: #064E3B;
+  --bg-4: #111613;
+  --green: #0F6E56;
+  --green-dim: #064E3B;
+  --green-glow: rgba(6, 78, 59, 0.28);
+  --silver: #C9CED3;
+  --silver-bright: #E5E7EB;
+  --white: #F4F5F6;
+  --gray: #A9B1B8;
+  --gray-dim: #5B646C;
+  --border: rgba(229, 231, 235, 0.12);
+  --border-green: rgba(15, 110, 86, 0.45);
 }
 
 @theme inline {
@@ -23,17 +25,19 @@
   --color-brand: var(--green);
   --color-brand-dim: var(--green-dim);
   --color-brand-glow: var(--green-glow);
+  --color-accent: var(--silver);
+  --color-accent-bright: var(--silver-bright);
   --color-surface-white: var(--white);
   --color-surface-gray: var(--gray);
   --color-surface-gray-dim: var(--gray-dim);
   --color-border: var(--border);
   --color-border-brand: var(--border-green);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-playfair);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-serif);
 }
 
 body {
   background-color: var(--bg);
   color: var(--white);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }

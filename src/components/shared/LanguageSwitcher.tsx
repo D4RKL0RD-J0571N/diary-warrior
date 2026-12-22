@@ -15,14 +15,14 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
 
   return (
     <div className={`inline-flex items-center gap-1 rounded-full border border-emerald-900/60 bg-[#0B1F1A]/90 px-2 py-1 text-xs backdrop-blur-sm ${className}`}>
-      <Globe className="w-3.5 h-3.5 text-[#C7A86A]" />
+      <Globe className="w-3.5 h-3.5 text-[#C9CED3]" />
       <button
         type="button"
         onClick={() => handleLanguageChange('es')}
         className={`px-2 py-0.5 rounded-full transition-all duration-200 font-medium ${
           locale === 'es'
-            ? 'bg-[#C7A86A] text-[#0A0D0B] shadow-sm font-semibold'
-            : 'text-[#A8B0AA] hover:text-[#F4F1E8]'
+            ? 'bg-[#E5E7EB] text-[#0A0D0B] shadow-sm font-semibold'
+            : 'text-[#A9B1B8] hover:text-[#F4F5F6]'
         }`}
       >
         ES
@@ -33,8 +33,8 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
         onClick={() => handleLanguageChange('en')}
         className={`px-2 py-0.5 rounded-full transition-all duration-200 font-medium ${
           locale === 'en'
-            ? 'bg-[#C7A86A] text-[#0A0D0B] shadow-sm font-semibold'
-            : 'text-[#A8B0AA] hover:text-[#F4F1E8]'
+            ? 'bg-[#E5E7EB] text-[#0A0D0B] shadow-sm font-semibold'
+            : 'text-[#A9B1B8] hover:text-[#F4F5F6]'
         }`}
       >
         EN

@@ -36,19 +36,20 @@ export async function generateMetadata({
   const { locale } = await params;
   const isEs = locale === 'es';
 
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lamentedelguerreromt.com';
+  const rawBaseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lamentedelguerreromt.com';
+  const baseUrl = rawBaseUrl.trim().replace(/\/+$/, '');
 
   return {
     metadataBase: new URL(baseUrl),
     title: {
       default: isEs
-        ? "La Mente del Guerrero — Reprograma tu mente en 21 días ($15 USD)"
-        : "The Warrior's Mind — Reprogram Your Mind in 21 Days ($15 USD)",
+        ? "La Mente del Guerrero — Domina tu mente. Construye tu identidad. Dirige tu vida."
+        : "The Warrior's Mind — Master Your Mind. Build Your Identity. Direct Your Life.",
       template: isEs ? "%s | La Mente del Guerrero" : "%s | The Warrior's Mind",
     },
     description: isEs
-      ? "¿Tu mente te está saboteando? Reprograma tu mente en 21 días. 15 minutos al día. Sin terapia, sin humo, sin excusas. Prueba el Día 1 gratis."
-      : "Is your mind sabotaging you? Reprogram your mind in 21 days. 15 minutes a day. No therapy, no fluff, no excuses. Try Day 1 free.",
+      ? "Plataforma de desarrollo personal y entrenamiento mental. Comprende tus pensamientos, construye hábitos conscientes y conoce el Diario de 21 Días ($15 USD)."
+      : "Personal development and mental training platform. Understand your thoughts, build conscious habits, and explore the 21-Day Journal ($15 USD).",
     keywords: isEs
       ? [
           "la mente del guerrero",
@@ -83,10 +84,10 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: isEs ? "¿Tu mente te está saboteando? — La Mente del Guerrero" : "Is your mind sabotaging you? — The Warrior's Mind",
+      title: isEs ? "La Mente del Guerrero — Transformación Personal" : "The Warrior's Mind — Personal Transformation",
       description: isEs
-        ? "Reprograma tu mente en 21 días. 15 minutos al día. Pago único $15 USD con garantía de 7 días."
-        : "Reprogram your mind in 21 days. 15 minutes a day. One-time $15 USD with a 7-day guarantee.",
+        ? "Domina tu mente. Construye tu identidad. Dirige tu vida. Diario de 21 Días ($15 USD)."
+        : "Master your mind. Build your identity. Direct your life. 21-Day Journal ($15 USD).",
       url: `${baseUrl}/${locale}`,
       siteName: "La Mente del Guerrero",
       locale: isEs ? 'es_ES' : 'en_US',
@@ -94,11 +95,11 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: isEs ? "¿Tu mente te está saboteando? — La Mente del Guerrero" : "Is your mind sabotaging you? — The Warrior's Mind",
+      title: isEs ? "La Mente del Guerrero — Transformación Personal" : "The Warrior's Mind — Personal Transformation",
       description: isEs
-        ? "Reprograma tu mente en 21 días. 15 minutos al día. Sin terapia, sin humo, sin excusas."
-        : "Reprogram your mind in 21 days. 15 minutes a day. No therapy, no fluff, no excuses.",
-      creator: '@lamentedelguerrero',
+        ? "Domina tu mente. Construye tu identidad. Dirige tu vida. Entrenamiento mental y Diario de 21 Días ($15 USD)."
+        : "Master your mind. Build your identity. Direct your life. Mental training and 21-Day Journal ($15 USD).",
+      creator: '@lamentedelguerreromt',
     },
     robots: {
       index: true,
@@ -136,7 +137,7 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${inter.variable} scroll-smooth antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-[#0A0D0B] text-[#F4F1E8] font-sans selection:bg-[#C7A86A]/20 selection:text-[#C7A86A]">
+      <body className="min-h-screen flex flex-col bg-[#0A0D0B] text-[#F4F5F6] font-sans selection:bg-[#C9CED3]/20 selection:text-[#F4F5F6]">
         <NextIntlClientProvider messages={messages} locale={currentLocale}>
           <AppProvider>
             <NavigationHeader />
